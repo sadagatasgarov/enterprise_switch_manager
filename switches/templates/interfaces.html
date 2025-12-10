@@ -1,0 +1,72 @@
+<h3>{{ device.name }} - Interfaces</h3>
+
+<table border="1" id="interfaces-table">
+    <tr>
+        <th>Name</th>
+        <th>IP</th>
+        <th>Status</th>
+        <th>Protocol</th>
+        <th>Description</th>
+        <th>Shutdown</th>
+        <th>VLAN</th>
+        <th>Port Security</th>
+        <th>Action</th>
+    </tr>
+    {% for i in interfaces %}
+    <tr data-interface="{{ i.name }}">
+        <td>{{ i.name }}</td>
+        <td>{{ i.ip }}</td>
+        <td>{{ i.status }}</td>
+        <td>{{ i.protocol }}</td>
+        <td><input type="text" class="desc" placeholder="Description"></td>
+        <td>
+            <select class="shutdown">
+                <option value="no">No</option>
+                <option value="yes">Yes</option>
+            </select>
+        </td>
+        <td><input type="text" class="vlan" placeholder="VLAN ID"></td>
+        <td>
+            <select class="portsec">
+                <option value="disable">Disable</option>
+                <option value="enable">Enable</option>
+            </select>
+        </td>
+        <td><button class="apply-btn">Apply</button></td>
+    </tr>
+    {% endfor %}
+</table>
+
+<script>
+document.querySelectorAll(".apply-btn").forEach(btn => {
+    btn.addEventListener("click", async (e) => {
+        const row = e.target.closest("tr");
+        const iface = row.dataset.interface;
+        const desc = row.querySelector(".desc").value;
+        const shutdown = row.querySelector(".shutdown").value;
+        const vlan = row.querySelector(".vlan").value;
+        const portsec = row.querySelector(".portsec").value;
+
+        const data = {
+            description: desc,
+            shutdown: shutdown,
+            vlan: vlan,
+            port_security: portsec
+        };
+
+ const deviceId = {{ device.id }};
+
+const response = await fetch(`/devices/${deviceId}/interfaces/${iface}/configure/`, {
+    method: "POST",
+    headers: {
+        "X-CSRFToken": "{{ csrf_token }}",
+        "Content-Type": "application/json"
+    },
+    body: JSON.stringify(data)
+        });
+
+        const result = await response.json();
+        alert(JSON.stringify(result));
+    });
+});
+</script>

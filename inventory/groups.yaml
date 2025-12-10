@@ -1,0 +1,3 @@
+cisco_switches:
+  data:
+    vendor: cisco

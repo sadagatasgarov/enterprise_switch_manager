@@ -1,0 +1,15 @@
+switch1:
+  hostname: "192.168.1.11"
+  platform: "cisco_ios"
+  username: "sada"
+  password: "sada"
+  groups:
+    - cisco_switches
+switch2:
+  hostname: "10.30.60.11"
+  platform: "cisco_ios"
+  username: "admin"
+  password: "admin123"
+  groups:
+    - cisco_switches
+
