@@ -1,3 +1,3 @@
-# enterprise_switch_manager
-# enterprise_switch_manager
-# enterprise_switch_manager
+# Enterpise switch management
+
+nornir hosts comes from db
